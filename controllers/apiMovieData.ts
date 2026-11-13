@@ -1,6 +1,7 @@
 import { Response, Request } from 'express'
 import { MoviesData } from '../models'
 import fs from 'fs'
+import { genreIdsToNames } from '../utils/genres'
 
 const apiMovieDataController = async (req: Request, res: Response) => {
 	try {
@@ -17,7 +18,7 @@ const apiMovieDataController = async (req: Request, res: Response) => {
 			const name = words.join(' ')
 
 			const resTmdb = await fetch(
-				`${process.env.PROXY_API}https://api.themoviedb.org/3/search/movie?api_key=${process.env.TMDB_API_KEY}%26query=${name}%26primary_release_year=${year}`
+				`${process.env.PROXY_API}https://api.themoviedb.org/3/search/movie?api_key=${process.env.TMDB_API_KEY}%26query=${name}%26primary_release_year=${year}`,
 			)
 			const { results } = await resTmdb.json()
 			const movie = results[0]
@@ -29,6 +30,7 @@ const apiMovieDataController = async (req: Request, res: Response) => {
 					id: movie.id,
 					poster: movie.poster_path,
 					rate: movie.vote_average.toFixed(1),
+					genres: genreIdsToNames(movie.genre_ids),
 				})
 				console.log(`title: ${movie.title}`)
 				console.log(`year: ${year}`)

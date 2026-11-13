@@ -25,6 +25,9 @@ const seriesDataSchema = new Schema({
 		type: Number,
 		required: true,
 	},
+	genres: {
+		type: [String],
+	},
 })
 
 const SeriesData = model('series-data', seriesDataSchema)

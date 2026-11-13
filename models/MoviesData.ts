@@ -15,7 +15,6 @@ const moviesDataSchema = new Schema({
 	},
 	poster: {
 		type: String,
-		required: true,
 	},
 	id: {
 		type: String,
@@ -24,6 +23,9 @@ const moviesDataSchema = new Schema({
 	rate: {
 		type: Number,
 		required: true,
+	},
+	genres: {
+		type: [String],
 	},
 })
 
