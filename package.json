@@ -6,7 +6,7 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"dev": "npm run nodemon",
-		"nodemon": "nodemon --ext * server.ts"
+		"nodemon": "nodemon --ext ts,js,json server.ts"
 	},
 	"keywords": [],
 	"author": "",
