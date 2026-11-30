@@ -4,9 +4,10 @@
 	"description": "",
 	"main": "server.ts",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
 		"dev": "npm run nodemon",
-		"nodemon": "nodemon --ext ts,js,json server.ts"
+		"nodemon": "nodemon --ext ts,js,json server.ts",
+		"build": "tsc --outDir ./dist",
+		"start": "node ./dist/server.js"
 	},
 	"keywords": [],
 	"author": "",
